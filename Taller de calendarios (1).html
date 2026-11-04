@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taller de calendarios</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Inter:wght@400;600;800&family=Playfair+Display:wght@500;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceae4;--pn:#fbfaf7;--tx:#1f2328;--mu:#6a6f76;--bd:#d6d3ca;--ac:#0f766e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15171a;--pn:#1e2125;--tx:#e8e8e6;--mu:#9a9fa6;--bd:#34383d;--ac:#2dd4bf}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:14px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+.app{display:grid;grid-template-columns:350px 1fr;min-height:100vh}
+aside{background:var(--pn);border-right:1px solid var(--bd);padding:18px;height:100vh;overflow:auto;position:sticky;top:0}
+h1{font:700 20px Poppins,sans-serif;margin:0 0 2px}.sub{color:var(--mu);margin:0 0 14px;font-size:12px}
+h3{font:600 13px Inter;margin:18px 0 4px;padding-top:12px;border-top:1px solid var(--bd)}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
+input,select{width:100%;padding:7px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=color]{padding:2px;height:34px}input[type=checkbox]{width:auto}
+.row{display:flex;gap:8px}.row>*{flex:1}
+button{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pr{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600;width:100%;padding:11px;margin-top:16px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;padding:4px 0;border-bottom:1px dashed var(--bd)}
+.li button{padding:1px 7px}.note{font-size:11px;color:var(--mu);margin-top:6px}
+main{min-width:0}#preview{display:flex;flex-direction:column;align-items:center;gap:26px;padding:24px 20px;transform-origin:top}
+/* páginas del calendario (siempre en papel blanco) */
+.page{background:#fff;color:#222;display:flex;flex-direction:column;overflow:hidden;flex:none;box-shadow:0 3px 14px #0003;font-family:Inter,sans-serif}
+.page.wd{flex-direction:row}
+.phw{flex:none;height:var(--ph,38%);padding:var(--fp,0)}.wd .phw{height:auto;width:var(--pw,42%)}.ph{position:relative;overflow:hidden;width:100%;height:100%}.ph i{position:absolute;inset:0;background-size:cover}.f-marco{--fp:1em}.f-marco .ph{border:.35em solid var(--c)}.f-polaroid{--fp:1.2em}.f-polaroid .ph{box-shadow:0 .2em .8em #0004;border:.5em solid #fff;border-bottom-width:1.6em;transform:rotate(-1.5deg)}.f-redondo{--fp:1em}.f-redondo .ph{border-radius:1.4em}.f-arco{--fp:1em}.f-arco .ph{border-radius:50% 50% 0 0/35% 35% 0 0}
+.pl{display:flex;align-items:center;justify-content:center;font-size:5em;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 35%,#fff))}
+.bd{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;padding:1.1em 1.3em}
+.hd{display:flex;justify-content:space-between;align-items:center;font-size:.85em;margin-bottom:.4em;gap:.5em}
+.hd img{max-height:2.8em;max-width:45%;object-fit:contain}.cl{font-weight:700;text-align:right;margin-left:auto}
+.mt{margin:.1em 0 .3em;font-size:2.3em;line-height:1;color:var(--c);font-weight:400}.mt b{font-weight:700}.mt span{font-size:.5em;opacity:.7}
+.dn,.g{display:grid;grid-template-columns:repeat(7,1fr)}
+.dn{text-align:center;font-weight:700;font-size:.8em;color:var(--c);padding:.3em 0}
+.g{grid-auto-rows:1fr;flex:1;min-height:0;border-top:1px solid #ddd;border-left:1px solid #ddd}
+.d{border-right:1px solid #ddd;border-bottom:1px solid #ddd;padding:.2em .3em;overflow:hidden}
+.d.w{background:#0000000a}.d.s{color:var(--h)}.d.h{background:color-mix(in srgb,var(--h) 14%,transparent);color:var(--h);font-weight:700}
+.d small{display:block;font-size:.5em;line-height:1.1;font-weight:400;max-height:3.4em;overflow:hidden}
+.hl{font-size:.7em;columns:2;margin-top:.5em;color:#444;flex:none}.hl i{color:var(--h);font-style:normal;font-weight:700}
+.ft{font-size:.7em;color:#444;border-top:1px solid #ddd;padding-top:.4em;margin-top:.5em;flex:none;display:flex;gap:.8em;align-items:center}.ft svg{width:5.5em;height:5.5em;flex:none}.ft .tx{flex:1;display:flex;flex-wrap:wrap;gap:.2em .9em;align-items:center}.sc b{display:inline-block;background:var(--c);color:#fff;border-radius:.6em;padding:0 .45em;margin-right:.3em;font-size:.85em}.ql{font-weight:700;width:100%}
+.yr{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.5em .8em;margin-top:.3em}.wd .yr{grid-template-columns:repeat(4,1fr)}
+.mm{display:flex;flex-direction:column;min-height:0}.mm>b{color:var(--c);display:block;margin:.1em 0}
+.mm .dn{font-size:.65em}.mm .g,.g.mi{border:0;flex:none;grid-auto-rows:auto}.mi .d{border:0;text-align:center;padding:.12em 0;font-size:.8em}
+/* estilos por público */
+.t-ninos{font-family:Fredoka,sans-serif}.t-ninos .g:not(.mi){border:0;gap:.25em}.t-ninos .g:not(.mi) .d{border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-radius:.6em}
+.t-ninos .d.h{background:#fff3b0}.t-ninos .mt b{font-weight:600;font-size:1.1em}
+.t-adultos{font-family:'Playfair Display',serif}.t-adultos .mt b{font-weight:500;letter-spacing:.06em}.t-adultos .d{border-color:#e6e2d8}.t-adultos .g{border-color:#e6e2d8}
+.t-empresa .mt{background:var(--c);color:#fff;padding:.25em .5em;border-radius:.25em}.t-empresa .mm>b,.t-negocio .mm>b{background:var(--c);color:#fff;padding:.1em .4em;border-radius:.2em}
+.t-negocio{font-family:Poppins,sans-serif}.t-negocio .dn{background:var(--c);color:#fff;border-radius:.3em;margin-bottom:.3em}.t-negocio .mt b{text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:860px){.app{display:block}aside{height:auto;position:static}}
+@media print{body{background:#fff}aside,.noprint{display:none!important}.app{display:block}#preview{zoom:1!important;padding:0;gap:0;display:block}.page{box-shadow:none;margin:0;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><style id="pg"></style></head>
+<body><div class="app">
+<aside>
+<h1>Taller de calendarios</h1><p class="sub">Diseña, personaliza e imprime para tus clientes.</p>
+<h3 style="border:0;margin-top:0">Plantillas por rubro</h3><div class="chips" id="tpl"></div>
+<h3>Proyectos guardados</h3><button id="psave">Guardar proyecto actual</button><div id="plist"></div><p class="note" id="pn">Se guardan en este navegador, con el nombre del cliente.</p>
+<h3>Cliente</h3>
+<label>Nombre del cliente o negocio</label><input data-k="client" value="Mi cliente">
+<label>Texto al pie (teléfono, web, dirección)</label><input data-k="footer" placeholder="Tel. 7000-0000 · www.minegocio.com">
+<div class="row"><div><label>Logo</label><input type="file" id="logo" accept="image/*"></div><div><label>Fotos (una por mes)</label><input type="file" id="fotos" accept="image/*" multiple></div></div>
+<div class="row" style="margin-top:6px"><button id="nologo">Quitar logo</button><button id="nofotos">Quitar fotos</button></div>
+<p class="note" id="fn">Con una sola foto se repite en todos los meses.</p>
+<label>Recortar y encuadrar</label><select id="cm"></select>
+<div class="row"><div><label>Zoom</label><input type="range" id="cz" min="1" max="3" step=".05" value="1"></div><div><label>Horizontal</label><input type="range" id="cx" min="0" max="100" value="50"></div><div><label>Vertical</label><input type="range" id="cy" min="0" max="100" value="50"></div></div>
+<button id="call" style="margin-top:6px">Aplicar este encuadre a todas</button>
+<label>Marco de la foto</label><div class="chips" data-g="frame"><button data-v="none">Sin marco</button><button data-v="marco">Borde</button><button data-v="polaroid">Polaroid</button><button data-v="redondo">Redondeado</button><button data-v="arco">Arco</button></div>
+<label style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="cov"> Agregar portada (modo mes por mes)</label>
+<h3>Calendario</h3>
+<div class="row"><div><label>Año</label><input type="number" data-k="year" min="1990" max="2100"></div><div><label>Semana empieza</label><select data-k="ws"><option value="1">Lunes</option><option value="0">Domingo</option></select></div></div>
+<label>País (feriados nacionales)</label><select data-k="country" id="country"></select>
+<h3>Formato de impresión</h3>
+<div class="chips" data-g="fmt"></div>
+<label>Distribución</label>
+<div class="chips" data-g="mode"><button data-v="m">Mes por mes (12 hojas)</button><button data-v="y">Año completo (1 hoja)</button></div>
+<h3>Estilo</h3>
+<div class="chips" data-g="theme"><button data-v="ninos">Niños</button><button data-v="adultos">Adultos</button><button data-v="empresa">Empresas</button><button data-v="negocio">Negocios</button></div>
+<div class="row"><div><label>Color principal</label><input type="color" data-k="color"></div><div><label>Color de feriados</label><input type="color" data-k="hcolor"></div></div>
+<p class="note">En «Niños» cada mes toma su propio color.</p>
+<div class="row"><div><label>Fondo de página</label><input type="color" data-k="bg"></div><div><label>Imagen de fondo</label><input type="file" id="bgi" accept="image/*"></div></div>
+<label>Velo blanco sobre la imagen de fondo</label><input type="range" data-k="veil" min="0" max="1" step=".05"><button id="nobg" style="margin-top:6px">Quitar imagen de fondo</button>
+<h3>Contacto, redes y QR</h3>
+<div class="row"><input data-k="wa" placeholder="WhatsApp 59170000000"><input data-k="ig" placeholder="Instagram @usuario"></div>
+<div class="row" style="margin-top:6px"><input data-k="fb" placeholder="Facebook"><input data-k="tt" placeholder="TikTok @usuario"></div>
+<div class="row" style="margin-top:6px"><input data-k="web" placeholder="Web www.ejemplo.com"><input data-k="mail" placeholder="Correo"></div>
+<label>Código QR</label><select data-k="qrt"><option value="">Sin QR</option><option value="wa">Abrir WhatsApp</option><option value="web">Ir a la web</option><option value="txt">Texto o enlace libre</option></select>
+<input data-k="qrx" placeholder="Mensaje inicial (WhatsApp) o enlace libre" style="margin-top:6px">
+<div class="row"><div><label>Color QR</label><input type="color" data-k="qc"></div><div><label>Fondo QR</label><input type="color" data-k="qb"></div><div><label>Forma</label><select data-k="qs"><option value="sq">Cuadrada</option><option value="ro">Redonda</option></select></div></div>
+<label>Texto junto al QR</label><input data-k="ql" placeholder="Escríbenos por WhatsApp">
+<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="qlogo"> Logo en el centro del QR</label>
+<h3>Feriados locales</h3>
+<div id="dept" hidden><label>Aniversario departamental (Bolivia)</label><select id="deptsel"><option value="">Elegir departamento…</option></select></div>
+<label>Fecha y nombre</label>
+<div class="row"><input type="date" id="cd"><input id="cn" placeholder="Fiesta patronal"></div>
+<div class="row" style="align-items:center;margin-top:6px"><label style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="cr" checked> Se repite cada año</label><button id="cadd">Agregar</button></div>
+<div id="clist"></div>
+<button class="pr" id="print">Imprimir / guardar PDF</button>
+<p class="note">Si el botón no abre el diálogo, usa Ctrl+P. En el diálogo elige márgenes «Ninguno» y activa «Gráficos de fondo». El tamaño de papel se ajusta al formato elegido.</p>
+</aside>
+<main><div id="preview"></div></main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const $=q=>document.querySelector(q);
+const MN=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const DN=['D','L','M','M','J','V','S'],DN3=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const EM=['🎆','💝','🌷','🌈','🌸','☀️','🎈','🌻','🍃','🎃','🍂','🎄'];
+const PAL=['#ef4444','#f97316','#f59e0b','#65a30d','#10b981','#06b6d4','#3b82f6','#6366f1','#a855f7','#ec4899','#f43f5e','#14b8a6'];
+// formato: [ancho mm, alto mm, pt mensual, pt anual, nombre]
+const F={a4p:[210,297,10,8,'A4 vertical'],a4l:[297,210,10,8,'A4 horizontal'],a5:[148,210,8,6,'A5'],pocket:[90,130,7,5,'Bolsillo'],desk:[200,110,8,6,'Escritorio']};
+const C={
+BO:['Bolivia','1/1 Año Nuevo;1/22 Día del Estado Plurinacional;5/1 Día del Trabajo;6/21 Año Nuevo Andino;8/6 Día de la Patria;11/2 Todos los Difuntos;12/25 Navidad','-48 Lunes de Carnaval;-47 Martes de Carnaval;-2 Viernes Santo;60 Corpus Christi'],
+AR:['Argentina','1/1 Año Nuevo;3/24 Día de la Memoria;4/2 Día de Malvinas;5/1 Día del Trabajo;5/25 Revolución de Mayo;6/20 Día de la Bandera;7/9 Independencia;12/8 Inmaculada Concepción;12/25 Navidad','-48 Carnaval;-47 Carnaval;-2 Viernes Santo'],
+BR:['Brasil','1/1 Año Nuevo;4/21 Tiradentes;5/1 Día del Trabajo;9/7 Independencia;10/12 N. S. Aparecida;11/2 Finados;11/15 Proclamación de la República;12/25 Navidad','-48 Carnaval;-47 Carnaval;-2 Viernes Santo;60 Corpus Christi'],
+CL:['Chile','1/1 Año Nuevo;5/1 Día del Trabajo;5/21 Glorias Navales;7/16 Virgen del Carmen;8/15 Asunción;9/18 Fiestas Patrias;9/19 Glorias del Ejército;10/12 Encuentro de Dos Mundos;10/31 Iglesias Evangélicas;11/1 Todos los Santos;12/8 Inmaculada Concepción;12/25 Navidad','-2 Viernes Santo;-1 Sábado Santo'],
+CO:['Colombia','1/1 Año Nuevo;5/1 Día del Trabajo;7/20 Independencia;8/7 Batalla de Boyacá;12/8 Inmaculada Concepción;12/25 Navidad','-3 Jueves Santo;-2 Viernes Santo'],
+ES:['España','1/1 Año Nuevo;1/6 Reyes;5/1 Día del Trabajo;8/15 Asunción;10/12 Fiesta Nacional;11/1 Todos los Santos;12/6 Constitución;12/8 Inmaculada;12/25 Navidad','-3 Jueves Santo;-2 Viernes Santo'],
+MX:['México','1/1 Año Nuevo;2/5 Día de la Constitución;3/21 Natalicio de Juárez;5/1 Día del Trabajo;9/16 Independencia;11/20 Revolución;12/25 Navidad','-3 Jueves Santo;-2 Viernes Santo'],
+PY:['Paraguay','1/1 Año Nuevo;3/1 Día de los Héroes;5/1 Día del Trabajo;5/14 Independencia;5/15 Independencia;6/12 Paz del Chaco;8/15 Fundación de Asunción;9/29 Batalla de Boquerón;12/8 Virgen de Caacupé;12/25 Navidad','-3 Jueves Santo;-2 Viernes Santo'],
+PE:['Perú','1/1 Año Nuevo;5/1 Día del Trabajo;6/29 San Pedro y San Pablo;7/28 Independencia;7/29 Fiestas Patrias;8/30 Santa Rosa de Lima;10/8 Combate de Angamos;11/1 Todos los Santos;12/8 Inmaculada Concepción;12/25 Navidad','-3 Jueves Santo;-2 Viernes Santo'],
+UY:['Uruguay','1/1 Año Nuevo;5/1 Día del Trabajo;7/18 Jura de la Constitución;8/25 Independencia;12/25 Navidad','-48 Carnaval;-47 Carnaval;-3 Jueves de Turismo;-2 Viernes Santo'],
+US:['Estados Unidos','1/1 Año Nuevo;7/4 Independencia;11/11 Día de los Veteranos;12/25 Navidad','']};
+const DEPT={'Chuquisaca':'5/25','La Paz':'7/16','Cochabamba':'9/14','Oruro':'2/10','Potosí':'11/10','Tarija':'4/15','Santa Cruz':'9/24','Beni':'11/18','Pando':'9/24'};
+const s={client:'Mi cliente',footer:'',year:new Date().getFullYear()+1,country:'BO',ws:1,fmt:'a4p',mode:'m',theme:'empresa',color:'#0f766e',hcolor:'#d92d20',logo:null,photos:[],pz:[],frame:'none',cover:false,bg:'#ffffff',bgimg:null,veil:.6,wa:'',ig:'',fb:'',tt:'',web:'',mail:'',qrt:'',qrx:'',qc:'#111111',qb:'#ffffff',qs:'sq',ql:'',qlogo:false,custom:[]};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function hols(y){const H={},add=(m,d,n)=>{const k=m+'-'+d;(H[k]=H[k]||[]).push(n)};const c=C[s.country];
+ c[1].split(';').forEach(t=>{const m=t.match(/^(\d+)\/(\d+) (.+)$/);if(m)add(+m[1]-1,+m[2],m[3])});
+ const e=easter(y);c[2].split(';').filter(Boolean).forEach(t=>{const m=t.match(/^(-?\d+) (.+)$/),d=new Date(e.getFullYear(),e.getMonth(),e.getDate()+ +m[1]);if(d.getFullYear()==y)add(d.getMonth(),d.getDate(),m[2])});
+ s.custom.forEach(x=>{const [Y,M,D]=x.date.split('-').map(Number);if(x.rep||Y==y)add(M-1,D,x.name)});return H}
+function grid(y,m,big,H,names){const ws=+s.ws,first=(new Date(y,m,1).getDay()-ws+7)%7,n=new Date(y,m+1,0).getDate();
+ let h='<div class="dn">'+[0,1,2,3,4,5,6].map(i=>`<span>${(big?DN3:DN)[(i+ws)%7]}</span>`).join('')+'</div><div class="g'+(big?'':' mi')+'">';
+ for(let i=0;i<first;i++)h+='<div class="d"></div>';
+ for(let d=1;d<=n;d++){const k=new Date(y,m,d).getDay(),nm=H[m+'-'+d];h+=`<div class="d${k==0||k==6?' w':''}${k==0?' s':''}${nm?' h':''}">${d}${nm&&names?`<small>${esc(nm.join(' · '))}</small>`:''}</div>`}
+ if(big)for(let i=0;i<(7-(first+n)%7)%7;i++)h+='<div class="d"></div>';return h+'</div>'}
+const col=m=>s.theme==='ninos'?PAL[m]:s.color;
+const head=()=>`<div class="hd">${s.logo?`<img src="${s.logo}" alt="">`:''}<span class="cl">${esc(s.client)}</span></div>`;
+function qrSVG(){if(!s.qrt||typeof qrcode==='undefined')return '';const t=s.qrt==='wa'?(s.wa.replace(/\D/g,'')?'https://wa.me/'+s.wa.replace(/\D/g,'')+(s.qrx?'?text='+encodeURIComponent(s.qrx):''):''):s.qrt==='web'?(s.web?(/^https?:/.test(s.web)?s.web:'https://'+s.web):''):s.qrx;if(!t)return '';
+ const q=qrcode(0,'H');q.addData(t);q.make();const n=q.getModuleCount();let r='';
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))r+=s.qs==='ro'?`<circle cx="${j+4.5}" cy="${i+4.5}" r=".52"/>`:`<rect x="${j+4}" y="${i+4}" width="1.02" height="1.02"/>`;
+ const m=n+8,a=n*.12,lg=s.qlogo&&s.logo?`<rect x="${m/2-a-.8}" y="${m/2-a-.8}" width="${a*2+1.6}" height="${a*2+1.6}" rx="2" fill="${s.qb}"/><image href="${s.logo}" x="${m/2-a}" y="${m/2-a}" width="${a*2}" height="${a*2}" preserveAspectRatio="xMidYMid meet"/>`:'';
+ return `<svg viewBox="0 0 ${m} ${m}"><rect width="${m}" height="${m}" fill="${s.qb}"/><g fill="${s.qc}">${r}</g>${lg}</svg>`}
+function foot(){const l=[],A=(k,v)=>v&&l.push(`<span class="sc"><b>${k}</b>${esc(v)}</span>`);A('WA',s.wa);A('IG',s.ig);A('FB',s.fb);A('TT',s.tt);A('Web',s.web);A('✉',s.mail);
+ const q=qrSVG();if(!q&&!l.length&&!s.footer&&!s.ql)return '';return `<div class="ft">${q}<div class="tx">${s.ql?`<span class="ql">${esc(s.ql)}</span>`:''}${s.footer?`<span>${esc(s.footer)}</span>`:''}${l.join('')}</div></div>`}
+const list=(H,m)=>Object.keys(H).map(k=>k.split('-').map(Number)).filter(a=>m==null||a[0]==m).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([mo,d])=>`<div><i>${d}${m==null?' '+MN[mo].slice(0,3):''}</i> ${esc(H[mo+'-'+d].join(' · '))}</div>`).join('');
+function shell(fs,c,inner){const [W,Hh]=F[s.fmt];return `<section class="page${W>Hh?' wd':''} t-${s.theme}" style="width:${W}mm;height:${Hh}mm;font-size:${fs}pt;--c:${c};--h:${s.hcolor};background-color:${s.bg};${s.bgimg?`background-image:linear-gradient(rgba(255,255,255,${s.veil}),rgba(255,255,255,${s.veil})),url('${s.bgimg}');background-size:cover;background-position:center;`:''}${s.fmt==='pocket'?'--ph:22%;':''}">${inner}</section>`}
+function photo(i,c){const j=s.photos.length?i%s.photos.length:0,z=s.pz[j]||{x:50,y:50,z:1};
+ return `<div class="phw f-${s.frame}">${s.photos.length?`<div class="ph"><i style="background-image:url('${s.photos[j]}');background-position:${z.x}% ${z.y}%;transform:scale(${z.z});transform-origin:${z.x}% ${z.y}%"></i></div>`:`<div class="ph pl" style="--c:${c}">${EM[i]}</div>`}</div>`}
+function build(){const f=F[s.fmt],y=+s.year,H=hols(y);let out='';
+ if(s.mode==='m'){if(s.cover){const c=s.color;out+=shell(f[2],c,photo(0,c).replace('class="phw','style="--ph:62%;--pw:55%" class="phw')+`<div class="bd" style="justify-content:center;text-align:center">${s.logo?`<img src="${s.logo}" alt="" style="max-height:5em;max-width:70%;margin:0 auto 1em;object-fit:contain">`:''}<h2 class="mt" style="font-size:3em">${esc(s.client)}</h2><div style="font-size:2em;color:#555">Calendario ${y}</div>${foot()}</div>`)}const names=s.fmt==='a4p'||s.fmt==='a4l';
+  for(let i=0;i<12;i++){const c=col(i);out+=shell(f[2],c,photo(i,c)+`<div class="bd">${head()}<h2 class="mt"><b>${MN[i]}</b> <span>${y}</span></h2>${grid(y,i,true,H,names)}${names?'':`<div class="hl">${list(H,i)}</div>`}${foot()}</div>`)}}
+ else{let m='';for(let i=0;i<12;i++)m+=`<div class="mm" style="--c:${col(i)}"><b>${MN[i]}</b>${grid(y,i,false,H,false)}</div>`;
+  const showL=['a4p','a4l','desk'].includes(s.fmt);
+  out=shell(f[3],s.color,photo(0,s.color)+`<div class="bd">${head()}<h2 class="mt"><b>${y}</b></h2><div class="yr">${m}</div>${showL?`<div class="hl" style="columns:${s.fmt==='a4p'?3:4}">${list(H,null)}</div>`:''}${foot()}</div>`)}
+ $('#preview').innerHTML=out;$('#pg').textContent=`@page{size:${f[0]}mm ${f[1]}mm;margin:0}`;fit()}
+function fit(){const p=$('#preview'),W=F[s.fmt][0]*3.7795,a=p.parentElement.clientWidth-40;p.style.zoom=Math.min(1,a/W)}
+function chips(){document.querySelectorAll('[data-g]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==s[g.dataset.g])))}
+function clist(){$('#clist').innerHTML=s.custom.map((x,i)=>`<div class="li"><span>${x.date.split('-').reverse().join('/')} · ${esc(x.name)}${x.rep?' ↻':''}</span><button data-del="${i}" aria-label="Quitar">×</button></div>`).join('')}
+function load(file,max,type){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL(type,.85))};im.src=fr.result};fr.readAsDataURL(file)})}
+// init
+$('#country').innerHTML=Object.entries(C).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+document.querySelector('[data-g=fmt]').innerHTML=Object.entries(F).map(([k,v])=>`<button data-v="${k}">${v[4]}</button>`).join('');
+$('#deptsel').innerHTML+=Object.entries(DEPT).map(([k,v])=>`<option value="${v}|${k}">${k} (${v.split('/').reverse().join('/')})</option>`).join('');
+document.querySelectorAll('[data-k]').forEach(e=>{e.value=s[e.dataset.k];e.addEventListener('input',()=>{s[e.dataset.k]=e.value;if(e.id==='country')$('#dept').hidden=s.country!=='BO';build()})});
+document.querySelectorAll('[data-g] button').forEach(b=>b.addEventListener('click',()=>{s[b.parentElement.dataset.g]=b.dataset.v;if(b.parentElement.dataset.g==='fmt'&&b.dataset.v==='pocket')s.mode='y';chips();build()}));
+$('#logo').onchange=async e=>{if(e.target.files[0]){s.logo=await load(e.target.files[0],600,'image/png');build()}};
+$('#fotos').onchange=async e=>{s.photos=[];for(const f of [...e.target.files])s.photos.push(await load(f,1600,'image/jpeg'));s.pz=[];$('#fn').textContent=s.photos.length+' foto(s) cargada(s).';cm();build()};
+$('#nologo').onclick=()=>{s.logo=null;$('#logo').value='';build()};$('#nofotos').onclick=()=>{s.photos=[];s.pz=[];cm();$('#fotos').value='';$('#fn').textContent='Sin fotos: se usa un diseño decorativo.';build()};
+$('#cadd').onclick=()=>{const d=$('#cd').value,n=$('#cn').value.trim();if(!d||!n)return;s.custom.push({date:d,name:n,rep:$('#cr').checked});$('#cn').value='';clist();build()};
+$('#deptsel').onchange=e=>{if(!e.target.value)return;const [md,nm]=e.target.value.split('|'),[m,d]=md.split('/');s.custom.push({date:`2000-${m.padStart(2,'0')}-${d.padStart(2,'0')}`,name:'Aniv. '+nm,rep:true});e.target.value='';clist();build()};
+$('#clist').onclick=e=>{const i=e.target.dataset.del;if(i!=null){s.custom.splice(+i,1);clist();build()}};
+$('#print').onclick=()=>window.print();
+function cm(){const n=s.photos.length;$('#cm').innerHTML=Array.from({length:n||1},(_,i)=>`<option value="${i}">Foto ${i+1}</option>`).join('');cz()}
+function cz(){const z=s.pz[+$('#cm').value]||{x:50,y:50,z:1};$('#cz').value=z.z;$('#cx').value=z.x;$('#cy').value=z.y}
+$('#cm').onchange=cz;
+['cz','cx','cy'].forEach(id=>$('#'+id).oninput=()=>{s.pz[+$('#cm').value]={z:+$('#cz').value,x:+$('#cx').value,y:+$('#cy').value};build()});
+$('#call').onclick=()=>{const z=s.pz[+$('#cm').value]||{x:50,y:50,z:1};s.pz=s.photos.map(()=>({...z}));build()};
+$('#cov').onchange=e=>{s.cover=e.target.checked;build()};$('#qlogo').onchange=e=>{s.qlogo=e.target.checked;build()};
+$('#bgi').onchange=async e=>{if(e.target.files[0]){s.bgimg=await load(e.target.files[0],1600,'image/jpeg');build()}};$('#nobg').onclick=()=>{s.bgimg=null;$('#bgi').value='';build()};
+const TPL={'Restaurante':{theme:'negocio',color:'#b45309',hcolor:'#b91c1c',bg:'#fffaf0',frame:'redondo',cover:true,ql:'Reserva por WhatsApp',qrt:'wa'},
+'Taller mecánico':{theme:'empresa',color:'#1d4ed8',hcolor:'#dc2626',bg:'#ffffff',frame:'none',cover:false,ql:'Agenda tu cita',qrt:'wa'},
+'Escuela / niños':{theme:'ninos',color:'#f59e0b',hcolor:'#e11d48',bg:'#ffffff',frame:'polaroid',cover:true,ql:'',qrt:''},
+'Clínica / salud':{theme:'adultos',color:'#0e7490',hcolor:'#be123c',bg:'#f7fbfc',frame:'arco',cover:false,ql:'Pide tu consulta',qrt:'wa'},
+'Inmobiliaria':{theme:'empresa',color:'#0f172a',hcolor:'#b91c1c',bg:'#ffffff',frame:'marco',cover:true,ql:'Conoce nuestras propiedades',qrt:'web'},
+'Boutique':{theme:'adultos',color:'#9d174d',hcolor:'#9d174d',bg:'#fff7fb',frame:'polaroid',cover:true,ql:'Síguenos en Instagram',qrt:'web'}};
+function sync(){document.querySelectorAll('[data-k]').forEach(e=>e.value=s[e.dataset.k]);$('#cov').checked=s.cover;$('#qlogo').checked=s.qlogo;chips();clist();cm()}
+$('#tpl').innerHTML=Object.keys(TPL).map(k=>`<button>${k}</button>`).join('');
+$('#tpl').onclick=e=>{if(e.target.tagName=='BUTTON'){Object.assign(s,TPL[e.target.textContent]);sync();build()}};
+const PK='cal-proyectos';
+function pget(){try{return JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){return {}}}
+function plist(){const p=pget(),k=Object.keys(p);$('#plist').innerHTML=k.length?k.map(n=>`<div class="li"><span>${esc(n)}</span><span><button data-ld="${esc(n)}">Cargar</button> <button data-rm="${esc(n)}" aria-label="Eliminar">×</button></span></div>`).join(''):'<p class="note">Aún no hay proyectos guardados.</p>'}
+$('#psave').onclick=()=>{const p=pget(),n=(s.client||'Sin nombre').trim();let note='Proyecto guardado.';p[n]=s;try{localStorage.setItem(PK,JSON.stringify(p))}catch(e){try{p[n]={...s,photos:[],pz:[],bgimg:null};localStorage.setItem(PK,JSON.stringify(p));note='Guardado sin fotos ni fondo (no cabían). Logo y textos sí.'}catch(e2){note='No se pudo guardar en este navegador.'}}$('#pn').textContent=note;plist()};
+$('#plist').onclick=e=>{const p=pget(),l=e.target.dataset.ld,r=e.target.dataset.rm;if(l&&p[l]){Object.assign(s,{photos:[],pz:[],bgimg:null},p[l]);sync();build()}if(r){delete p[r];try{localStorage.setItem(PK,JSON.stringify(p))}catch(x){}plist()}};
+plist();
+addEventListener('resize',fit);
+chips();cm();build();
+</script></body></html>
