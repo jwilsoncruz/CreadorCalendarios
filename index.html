@@ -44,13 +44,14 @@ main{min-width:0}#preview{display:flex;flex-direction:column;align-items:center;
 .mm{display:flex;flex-direction:column;min-height:0}.mm>b{color:var(--c);display:block;margin:.1em 0}
 .mm .dn{font-size:.65em}.mm .g,.g.mi{border:0;flex:none;grid-auto-rows:auto}.mi .d{border:0;text-align:center;padding:.12em 0;font-size:.8em}
 .il{flex:1;min-height:0;position:relative}.ilart{position:absolute;inset:0 0 18% 0;z-index:1}.il.fr .ilart{z-index:3;pointer-events:none}.ilart i{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:50% 50%}
-.cir{position:absolute;left:50%;bottom:1%;height:50%;aspect-ratio:1;transform:translateX(-50%);z-index:2}.disc{position:absolute;inset:0;border-radius:50%;border:.25em solid #111;background:linear-gradient(160deg,color-mix(in srgb,var(--pb) 35%,#fff),var(--pb))}
-.bn{position:absolute;left:50%;top:-6%;transform:translateX(-50%);width:104%;text-align:center;background:var(--c);border:.22em solid #f5b82e;color:#fff;padding:.15em 0;border-radius:.2em;z-index:2}.bn b{font-size:2.2em;font-weight:700;letter-spacing:.04em}
+.cir{position:absolute;left:50%;bottom:1%;height:50%;aspect-ratio:1;transform:translateX(-50%);z-index:2}.disc{position:absolute;inset:0;border-radius:50%;border:.25em solid var(--dc,#111);background:linear-gradient(160deg,color-mix(in srgb,var(--pb) 35%,#fff),var(--pb))}
+.bn{position:absolute;left:50%;top:-6%;transform:translateX(-50%);width:104%;text-align:center;background:var(--c);border:.22em solid var(--bc,#f5b82e);color:var(--bt,#fff);padding:.15em 0;border-radius:.2em;z-index:2}.bn b{font-size:2.2em;font-weight:700;letter-spacing:.04em}
 .cd{position:absolute;inset:21% 9% 8% 9%;display:flex;flex-direction:column}.cd .dn{font-size:1.05em;color:#111}.cd .g{flex:1;grid-auto-rows:1fr;border:0}.cd .d{border:0;display:flex;align-items:center;justify-content:center;font-size:1.3em;padding:0}.cd .d.h{background:color-mix(in srgb,var(--h) 18%,transparent);border-radius:50%}.cd .d.w{background:none}.yy{text-align:center;font-size:1.6em}
-.page .cd .dn{background:none;color:#111;border-radius:0;margin:0;font-weight:800}
-.bn::before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:-48%;width:36%;height:60%;background:var(--c);border:.22em solid #f5b82e;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;z-index:-1}
+.page .cd .dn{background:none;color:inherit;border-radius:0;margin:0;font-weight:800}
+.bn::before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:-48%;width:36%;height:60%;background:var(--c);border:.22em solid var(--bc,#f5b82e);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;z-index:-1}
 .sheet{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);padding:2% 1%}.hcell{display:flex;min-height:0;min-width:0}.cir.hc{position:relative;left:auto;bottom:auto;transform:none;height:90%;margin:auto;font-family:Poppins,sans-serif}
 .pies{flex:1;display:flex;flex-direction:column;align-items:center;gap:3%;padding:3% 4%}.pies svg{width:100%;height:auto}
+.hid{display:none!important}
 /* estilos por público */
 .t-ninos{font-family:Fredoka,sans-serif}.t-ninos .g:not(.mi){border:0;gap:.25em}.t-ninos .g:not(.mi) .d{border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-radius:.6em}
 .t-ninos .d.h{background:#fff3b0}.t-ninos .mt b{font-weight:600;font-size:1.1em}
@@ -67,15 +68,15 @@ main{min-width:0}#preview{display:flex;flex-direction:column;align-items:center;
 <h3>Proyectos guardados</h3><button id="psave">Guardar proyecto actual</button><div id="plist"></div><p class="note" id="pn">Se guardan en este navegador, con el nombre del cliente.</p>
 <h3>Cliente</h3>
 <label>Nombre del cliente o negocio</label><input data-k="client" value="Mi cliente">
-<label>Texto al pie (teléfono, web, dirección)</label><input data-k="footer" placeholder="Tel. 7000-0000 · www.minegocio.com">
+<div data-m="m y i"><label>Texto al pie (teléfono, web, dirección)</label><input data-k="footer" placeholder="Tel. 7000-0000 · www.minegocio.com">
 <div class="row"><div><label>Logo</label><input type="file" id="logo" accept="image/*"></div><div><label>Fotos (una por mes)</label><input type="file" id="fotos" accept="image/*" multiple></div></div>
 <div class="row" style="margin-top:6px"><button id="nologo">Quitar logo</button><button id="nofotos">Quitar fotos</button></div>
 <p class="note" id="fn">Con una sola foto se repite en todos los meses.</p>
 <label>Recortar y encuadrar</label><select id="cm"></select>
 <div class="row"><div><label>Zoom</label><input type="range" id="cz" min="1" max="3" step=".05" value="1"></div><div><label>Horizontal</label><input type="range" id="cx" min="0" max="100" value="50"></div><div><label>Vertical</label><input type="range" id="cy" min="0" max="100" value="50"></div></div>
 <button id="call" style="margin-top:6px">Aplicar este encuadre a todas</button>
-<label>Marco de la foto</label><div class="chips" data-g="frame"><button data-v="none">Sin marco</button><button data-v="marco">Borde</button><button data-v="polaroid">Polaroid</button><button data-v="redondo">Redondeado</button><button data-v="arco">Arco</button></div>
-<label style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="cov"> Agregar portada (modo mes por mes)</label>
+<div data-m="m y"><label>Marco de la foto</label><div class="chips" data-g="frame"><button data-v="none">Sin marco</button><button data-v="marco">Borde</button><button data-v="polaroid">Polaroid</button><button data-v="redondo">Redondeado</button><button data-v="arco">Arco</button></div></div>
+<div data-m="m"><label style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="cov"> Agregar portada (modo mes por mes)</label></div></div>
 <h3>Calendario</h3>
 <div class="row"><div><label>Año</label><input type="number" data-k="year" min="1990" max="2100"></div><div><label>Semana empieza</label><select data-k="ws"><option value="1">Lunes</option><option value="0">Domingo</option></select></div></div>
 <label>País (feriados nacionales)</label><select data-k="country" id="country"></select>
@@ -83,16 +84,18 @@ main{min-width:0}#preview{display:flex;flex-direction:column;align-items:center;
 <div class="chips" data-g="fmt"></div>
 <label>Distribución</label>
 <div class="chips" data-g="mode"><button data-v="m">Mes por mes (12 hojas)</button><button data-v="y">Año completo (1 hoja)</button><button data-v="i">Ilustrado (personaje)</button><button data-v="h">Hoja de recortes (6 círculos)</button></div>
-<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pie" checked> Hoja extra con los pies de escritorio (hoja de recortes)</label>
-<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="afr"> Ilustración delante del calendario</label><p class="note">Ilustrado: sube en «Fotos» un PNG con fondo transparente por mes y encuádralo con zoom y posición. El número del día de feriado se marca con un círculo de color.</p>
+<div data-m="h"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pie" checked> Hoja extra con los pies de escritorio (hoja de recortes)</label></div>
+<div data-m="i"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="afr"> Ilustración delante del calendario</label><p class="note">Ilustrado: sube en «Fotos» un PNG con fondo transparente por mes y encuádralo con zoom y posición. El número del día de feriado se marca con un círculo de color.</p></div>
 <h3>Estilo</h3>
 <div class="chips" data-g="theme"><button data-v="ninos">Niños</button><button data-v="adultos">Adultos</button><button data-v="empresa">Empresas</button><button data-v="negocio">Negocios</button></div>
 <div class="row"><div><label>Color principal</label><input type="color" data-k="color"></div><div><label>Color de feriados</label><input type="color" data-k="hcolor"></div></div>
 <p class="note">En «Niños» cada mes toma su propio color.</p>
-<div class="row"><div><label>Fondo de página</label><input type="color" data-k="bg"></div><div><label>Imagen de fondo</label><input type="file" id="bgi" accept="image/*"></div></div>
-<div class="row"><div><label>Color del panel de días</label><input type="color" data-k="pc"></div><div><label>Color de la madera (pies)</label><input type="color" data-k="wood"></div></div>
-<label>Velo blanco sobre la imagen de fondo</label><input type="range" data-k="veil" min="0" max="1" step=".05"><button id="nobg" style="margin-top:6px">Quitar imagen de fondo</button>
-<h3>Contacto, redes y QR</h3>
+<div data-m="m y i"><div class="row"><div><label>Fondo de página</label><input type="color" data-k="bg"></div><div><label>Imagen de fondo</label><input type="file" id="bgi" accept="image/*"></div></div></div>
+<div class="row"><div><label>Números y letras</label><input type="color" data-k="tc"></div><div data-m="i h"><label>Panel de días</label><input type="color" data-k="pc"></div></div>
+<div class="row" data-m="i h"><div><label>Borde del círculo</label><input type="color" data-k="dc"></div><div><label>Borde del cartel</label><input type="color" data-k="bc"></div><div><label>Texto del cartel</label><input type="color" data-k="bt"></div></div>
+<div data-m="h"><label>Color de la madera (pies)</label><input type="color" data-k="wood"></div>
+<div data-m="m y i"><label>Velo blanco sobre la imagen de fondo</label><input type="range" data-k="veil" min="0" max="1" step=".05"><button id="nobg" style="margin-top:6px">Quitar imagen de fondo</button></div>
+<div data-m="m y i"><h3>Contacto, redes y QR</h3>
 <div class="row"><input data-k="wa" placeholder="WhatsApp 59170000000"><input data-k="ig" placeholder="Instagram @usuario"></div>
 <div class="row" style="margin-top:6px"><input data-k="fb" placeholder="Facebook"><input data-k="tt" placeholder="TikTok @usuario"></div>
 <div class="row" style="margin-top:6px"><input data-k="web" placeholder="Web www.ejemplo.com"><input data-k="mail" placeholder="Correo"></div>
@@ -101,7 +104,7 @@ main{min-width:0}#preview{display:flex;flex-direction:column;align-items:center;
 <div class="row"><div><label>Color QR</label><input type="color" data-k="qc"></div><div><label>Fondo QR</label><input type="color" data-k="qb"></div><div><label>Forma</label><select data-k="qs"><option value="sq">Cuadrada</option><option value="ro">Redonda</option></select></div></div>
 <label>Texto junto al QR</label><input data-k="ql" placeholder="Escríbenos por WhatsApp">
 <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="qlogo"> Logo en el centro del QR</label>
-<h3>Feriados locales</h3>
+</div><h3>Feriados locales</h3>
 <div id="dept" hidden><label>Aniversario departamental (Bolivia)</label><select id="deptsel"><option value="">Elegir departamento…</option></select></div>
 <label>Fecha y nombre</label>
 <div class="row"><input type="date" id="cd"><input id="cn" placeholder="Fiesta patronal"></div>
@@ -133,7 +136,7 @@ PE:['Perú','1/1 Año Nuevo;5/1 Día del Trabajo;6/29 San Pedro y San Pablo;7/28
 UY:['Uruguay','1/1 Año Nuevo;5/1 Día del Trabajo;7/18 Jura de la Constitución;8/25 Independencia;12/25 Navidad','-48 Carnaval;-47 Carnaval;-3 Jueves de Turismo;-2 Viernes Santo'],
 US:['Estados Unidos','1/1 Año Nuevo;7/4 Independencia;11/11 Día de los Veteranos;12/25 Navidad','']};
 const DEPT={'Chuquisaca':'5/25','La Paz':'7/16','Cochabamba':'9/14','Oruro':'2/10','Potosí':'11/10','Tarija':'4/15','Santa Cruz':'9/24','Beni':'11/18','Pando':'9/24'};
-const s={client:'Mi cliente',footer:'',year:new Date().getFullYear()+1,country:'BO',ws:1,fmt:'a4p',mode:'m',theme:'empresa',color:'#0f766e',hcolor:'#d92d20',logo:null,photos:[],pz:[],frame:'none',cover:false,bg:'#ffffff',bgimg:null,veil:.6,wa:'',ig:'',fb:'',tt:'',web:'',mail:'',qrt:'',qrx:'',qc:'#111111',qb:'#ffffff',qs:'sq',ql:'',qlogo:false,front:false,pc:'#cfe8c4',wood:'#d9a066',pie:true,custom:[]};
+const s={client:'Mi cliente',footer:'',year:new Date().getFullYear()+1,country:'BO',ws:1,fmt:'a4p',mode:'m',theme:'empresa',color:'#0f766e',hcolor:'#d92d20',logo:null,photos:[],pz:[],frame:'none',cover:false,bg:'#ffffff',bgimg:null,veil:.6,wa:'',ig:'',fb:'',tt:'',web:'',mail:'',qrt:'',qrx:'',qc:'#111111',qb:'#ffffff',qs:'sq',ql:'',qlogo:false,front:false,pc:'#cfe8c4',wood:'#d9a066',pie:true,tc:'#222222',bc:'#f5b82e',bt:'#ffffff',dc:'#111111',custom:[]};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
 function hols(y){const H={},add=(m,d,n)=>{const k=m+'-'+d;(H[k]=H[k]||[]).push(n)};const c=C[s.country];
@@ -155,11 +158,12 @@ function qrSVG(){if(!s.qrt||typeof qrcode==='undefined')return '';const t=s.qrt=
 function foot(){const l=[],A=(k,v)=>v&&l.push(`<span class="sc"><b>${k}</b>${esc(v)}</span>`);A('WA',s.wa);A('IG',s.ig);A('FB',s.fb);A('TT',s.tt);A('Web',s.web);A('✉',s.mail);
  const q=qrSVG();if(!q&&!l.length&&!s.footer&&!s.ql)return '';return `<div class="ft">${q}<div class="tx">${s.ql?`<span class="ql">${esc(s.ql)}</span>`:''}${s.footer?`<span>${esc(s.footer)}</span>`:''}${l.join('')}</div></div>`}
 const list=(H,m)=>Object.keys(H).map(k=>k.split('-').map(Number)).filter(a=>m==null||a[0]==m).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([mo,d])=>`<div><i>${d}${m==null?' '+MN[mo].slice(0,3):''}</i> ${esc(H[mo+'-'+d].join(' · '))}</div>`).join('');
-function shell(fs,c,inner){const [W,Hh]=F[s.fmt];return `<section class="page${W>Hh?' wd':''} t-${s.theme}" style="width:${W}mm;height:${Hh}mm;font-size:${fs}pt;--c:${c};--h:${s.hcolor};--pb:${s.pc};background-color:${s.bg};${s.bgimg?`background-image:linear-gradient(rgba(255,255,255,${s.veil}),rgba(255,255,255,${s.veil})),url('${s.bgimg}');background-size:cover;background-position:center;`:''}${s.fmt==='pocket'?'--ph:22%;':''}">${inner}</section>`}
+function shell(fs,c,inner){const [W,Hh]=F[s.fmt];return `<section class="page${W>Hh?' wd':''} t-${s.theme}" style="width:${W}mm;height:${Hh}mm;font-size:${fs}pt;--c:${c};--h:${s.hcolor};--pb:${s.pc};--bc:${s.bc};--bt:${s.bt};--dc:${s.dc};color:${s.tc};background-color:${s.mode==='h'?'#fff':s.bg};${s.bgimg&&s.mode!=='h'?`background-image:linear-gradient(rgba(255,255,255,${s.veil}),rgba(255,255,255,${s.veil})),url('${s.bgimg}');background-size:cover;background-position:center;`:''}${s.fmt==='pocket'?'--ph:22%;':''}">${inner}</section>`}
 function photo(i,c){const j=s.photos.length?i%s.photos.length:0,z=s.pz[j]||{x:50,y:50,z:1};
  return `<div class="phw f-${s.frame}">${s.photos.length?`<div class="ph"><i style="background-image:url('${s.photos[j]}');background-position:${z.x}% ${z.y}%;transform:scale(${z.z});transform-origin:${z.x}% ${z.y}%"></i></div>`:`<div class="ph pl" style="--c:${c}">${EM[i]}</div>`}</div>`}
 function art(i){const j=s.photos.length?i%s.photos.length:0,z=s.pz[j]||{x:50,y:50,z:1};return s.photos.length?`<div class="ilart"><i style="background-image:url('${s.photos[j]}');background-position:${z.x}% ${z.y}%;transform:scale(${z.z});transform-origin:${z.x}% ${z.y}%"></i></div>`:`<div class="ilart" style="display:flex;align-items:center;justify-content:center;font-size:8em">${EM[i]}</div>`}
-function build(){const f=F[s.fmt],y=+s.year,H=hols(y);let out='';
+function vis(){document.querySelectorAll('[data-m]').forEach(e=>e.classList.toggle('hid',!e.dataset.m.split(' ').includes(s.mode)));const w=$('[data-k=wood]');if(w&&s.mode==='h')w.parentElement.classList.toggle('hid',!s.pie)}
+function build(){vis();const f=F[s.fmt],y=+s.year,H=hols(y);let out='';
  if(s.mode==='m'){if(s.cover){const c=s.color;out+=shell(f[2],c,photo(0,c).replace('class="phw','style="--ph:62%;--pw:55%" class="phw')+`<div class="bd" style="justify-content:center;text-align:center">${s.logo?`<img src="${s.logo}" alt="" style="max-height:5em;max-width:70%;margin:0 auto 1em;object-fit:contain">`:''}<h2 class="mt" style="font-size:3em">${esc(s.client)}</h2><div style="font-size:2em;color:#555">Calendario ${y}</div>${foot()}</div>`)}const names=s.fmt==='a4p'||s.fmt==='a4l';
   for(let i=0;i<12;i++){const c=col(i);out+=shell(f[2],c,photo(i,c)+`<div class="bd">${head()}<h2 class="mt"><b>${MN[i]}</b> <span>${y}</span></h2>${grid(y,i,true,H,names)}${names?'':`<div class="hl">${list(H,i)}</div>`}${foot()}</div>`)}}
  else if(s.mode==='h'){const fs=f[0]/216*14;for(let p=0;p<2;p++){let c='';for(let k=0;k<6;k++){const i=p*6+k;c+=`<div class="hcell" style="--c:${col(i)}"><div class="cir hc"><div class="disc"><div class="cd">${grid(y,i,false,H,false)}<div class="yy">${y}</div></div></div><div class="bn"><b>${MN[i]}</b></div></div></div>`}out+=shell(fs,s.color,`<div class="sheet">${c}</div>`)}
